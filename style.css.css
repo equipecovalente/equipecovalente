@@ -1,0 +1,128 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+:root {
+  --bg-alpha: rgba(0,0,0,.55);
+  --card-alpha: rgba(255,255,255,.10);
+  --border-alpha: rgba(255,255,255,.18);
+  --text: #fff;
+  --muted: rgba(255,255,255,.85);
+  --primary: #00ff7f;
+  --primary-dark: #00cc66;
+  --shadow: 0 10px 30px rgba(0,0,0,.25);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+html, body {
+  height: 100%;
+  font-family:'Poppins', sans-serif;
+  color: var(--text);
+}
+
+body::before {
+  content:"";
+  position:fixed;
+  top:0; left:0;
+  width:100%; height:100%;
+  background: url('https://images.unsplash.com/photo-1506748686214-e9df14d4d9d0') no-repeat center center/cover;
+  background-attachment: fixed;
+  z-index:-1;
+}
+
+header {
+  background: rgba(0,0,0,.6);
+  padding:20px;
+  text-align:center;
+  box-shadow: var(--shadow);
+}
+header h1 { font-size:2.2rem; margin-bottom:6px; }
+header p { font-size:1rem; opacity:.9; }
+nav { margin-top:12px; }
+nav button {
+  margin:4px;
+  padding:8px 14px;
+  border:none;
+  border-radius:10px;
+  background: var(--primary);
+  color:#000;
+  font-weight:600;
+  cursor:pointer;
+}
+nav button:hover { background: var(--primary-dark); }
+
+main { padding:20px; }
+section {
+  background: var(--bg-alpha);
+  margin:16px auto;
+  padding:18px;
+  border-radius:14px;
+  max-width:850px;
+  border:1px solid var(--border-alpha);
+  box-shadow: var(--shadow);
+  display:none;
+}
+section.active { display:block; }
+section h2 { margin-bottom:10px; }
+
+.contador {
+  display:grid;
+  grid-template-columns: repeat(auto-fit,minmax(200px,1fr));
+  gap:14px;
+}
+.contador div {
+  background: var(--card-alpha);
+  border:1px solid var(--border-alpha);
+  padding:14px;
+  border-radius:12px;
+  text-align:center;
+}
+
+.login-form { margin-bottom:12px; display:flex; gap:8px; flex-wrap:wrap; }
+#usuarios-ativos { list-style:none; padding:0; margin-top:8px; }
+#usuarios-ativos li {
+  background: var(--card-alpha);
+  border:1px solid var(--border-alpha);
+  padding:6px 10px;
+  margin:4px 0;
+  border-radius:10px;
+}
+
+.chat #chat-box {
+  background: rgba(0,0,0,.35);
+  border:1px solid var(--border-alpha);
+  border-radius:12px;
+  min-height: 200px;
+  max-height: 300px;
+  overflow:auto;
+  padding:10px;
+  margin:10px 0;
+}
+.chat .msg {
+  background: var(--card-alpha);
+  border:1px solid var(--border-alpha);
+  border-radius:10px;
+  padding:8px;
+  margin:6px 0;
+}
+.chat .input-row { display:flex; gap:8px; }
+
+input, button {
+  padding:10px;
+  border-radius:10px;
+  border:none;
+}
+input[type="text"] {
+  flex:1;
+  background: rgba(0,0,0,.3);
+  color: var(--text);
+  border:1px solid var(--border-alpha);
+}
+
+footer {
+  text-align:center;
+  padding:16px;
+  background: rgba(0,0,0,.6);
+  border-radius:12px;
+  margin:20px auto;
+  max-width:850px;
+}
